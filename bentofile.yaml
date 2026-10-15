@@ -1,0 +1,6 @@
+service: "service:RecomendadorMarketplace"
+include:
+  - "*.py"
+  - "data/**"
+python:
+  requirements_txt: "./requirements.txt"

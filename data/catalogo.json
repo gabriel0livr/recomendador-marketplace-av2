@@ -1,0 +1,17 @@
+{
+  "aviso": "Dados totalmente sintéticos; não representam produtos, clientes ou vendas reais.",
+  "produtos": [
+    {"produtoId":"p001","nome":"Notebook Aurora 14","categoria":"notebooks","categoriaPai":"tecnologia","preco":3499.90,"estoque":8,"vendas":96,"complementares":["p002","p003"]},
+    {"produtoId":"p002","nome":"Mouse sem fio Nimbus","categoria":"perifericos","categoriaPai":"tecnologia","preco":89.90,"estoque":24,"vendas":85,"complementares":["p001","p003"]},
+    {"produtoId":"p003","nome":"Teclado mecânico Lume","categoria":"perifericos","categoriaPai":"tecnologia","preco":249.90,"estoque":12,"vendas":72,"complementares":["p001","p002"]},
+    {"produtoId":"p004","nome":"Notebook Brisa 15","categoria":"notebooks","categoriaPai":"tecnologia","preco":2899.00,"estoque":5,"vendas":61,"complementares":["p005"]},
+    {"produtoId":"p005","nome":"Monitor Horizonte 24","categoria":"monitores","categoriaPai":"tecnologia","preco":799.90,"estoque":7,"vendas":58,"complementares":["p001","p004"]},
+    {"produtoId":"p006","nome":"Fones de ouvido Maré","categoria":"audio","categoriaPai":"tecnologia","preco":179.90,"estoque":0,"vendas":54,"complementares":["p001","p002"]},
+    {"produtoId":"p007","nome":"Notebook Vale 13","categoria":"notebooks","categoriaPai":"tecnologia","preco":3199.90,"estoque":4,"vendas":48,"complementares":["p002"]},
+    {"produtoId":"p008","nome":"Cafeteira Pingo","categoria":"cozinha","categoriaPai":"casa","preco":219.90,"estoque":10,"vendas":44,"complementares":["p009"]},
+    {"produtoId":"p009","nome":"Moedor Grão Fino","categoria":"cozinha","categoriaPai":"casa","preco":129.90,"estoque":3,"vendas":38,"complementares":["p008"]},
+    {"produtoId":"p010","nome":"Liquidificador Vento","categoria":"cozinha","categoriaPai":"casa","preco":199.90,"estoque":6,"vendas":31,"complementares":["p008"]},
+    {"produtoId":"p011","nome":"Luminária Nascente","categoria":"iluminacao","categoriaPai":"casa","preco":149.90,"estoque":9,"vendas":26,"complementares":["p012"]},
+    {"produtoId":"p012","nome":"Luminária de mesa Cais","categoria":"iluminacao","categoriaPai":"casa","preco":189.90,"estoque":2,"vendas":19,"complementares":["p011"]}
+  ]
+}

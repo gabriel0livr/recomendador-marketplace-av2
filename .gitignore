@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.bentoml/
+*.py[cod]
+*.log
+.DS_Store
