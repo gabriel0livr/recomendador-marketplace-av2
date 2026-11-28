@@ -1,0 +1,9 @@
+.git
+.venv
+.bentoml
+__pycache__
+.pytest_cache
+**/__pycache__
+logs
+*.py[cod]
+.DS_Store

@@ -1,3 +1,5 @@
+import json
+
 from fastapi.testclient import TestClient
 import pytest
 
@@ -7,7 +9,8 @@ client = TestClient(app)
 
 
 @pytest.fixture(autouse=True)
-def clean_session_state():
+def clean_session_state(tmp_path, monkeypatch):
+    monkeypatch.setattr(engine.repository.audit, "path", tmp_path / "api.jsonl")
     engine.reset_sessions()
     yield
     engine.reset_sessions()
@@ -63,3 +66,33 @@ def test_invalid_or_unknown_product_has_documented_http_error():
     assert bad_quantity.status_code == 400
     missing_product = client.get("/api/v1/recomendacoes")
     assert missing_product.status_code == 400
+
+
+def test_http_calls_write_the_route_as_caller_and_log_not_found():
+    assert client.get("/health").status_code == 200
+    assert not engine.repository.audit.path.exists()
+    assert client.get("/api/v1/recomendacoes", params={"produtoId": "p001"}).status_code == 200
+    assert client.get("/api/v1/recomendacoes", params={"produtoId": "p999"}).status_code == 404
+    events = [json.loads(line) for line in engine.repository.audit.path.read_text(encoding="utf-8").splitlines()]
+    assert len(events) == 3
+    assert all(event["caller"] == "GET /api/v1/recomendacoes" for event in events)
+    assert events[-1]["status"] == "error"
+    assert events[-1]["error"] == "ProductNotFoundError"
+
+
+def test_http_empty_recommendations_is_a_valid_response():
+    response = client.get("/api/v1/recomendacoes", params={"produtoId": "p013"})
+    assert response.status_code == 200
+    assert response.json()["recomendacoes"] == []
+
+
+def test_http_catalog_failure_returns_clear_503_and_is_audited(tmp_path, monkeypatch):
+    catalog = tmp_path / "invalid.json"
+    catalog.write_text("{", encoding="utf-8")
+    monkeypatch.setattr(engine.repository, "path", catalog)
+    response = client.get("/api/v1/recomendacoes", params={"produtoId": "p001"})
+    assert response.status_code == 503
+    assert response.json() == {"detail": {"erro": "dados_ou_log_indisponiveis"}}
+    event = json.loads(engine.repository.audit.path.read_text(encoding="utf-8"))
+    assert event["status"] == "error"
+    assert event["error"] == "CatalogDataError"

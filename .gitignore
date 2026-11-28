@@ -5,3 +5,5 @@ __pycache__/
 *.py[cod]
 *.log
 .DS_Store
+logs/*.jsonl
+!logs/exemplo_uso.jsonl

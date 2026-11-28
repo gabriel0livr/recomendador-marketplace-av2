@@ -12,6 +12,7 @@
     {"produtoId":"p009","nome":"Moedor Grão Fino","categoria":"cozinha","categoriaPai":"casa","preco":129.90,"estoque":3,"vendas":38,"complementares":["p008"]},
     {"produtoId":"p010","nome":"Liquidificador Vento","categoria":"cozinha","categoriaPai":"casa","preco":199.90,"estoque":6,"vendas":31,"complementares":["p008"]},
     {"produtoId":"p011","nome":"Luminária Nascente","categoria":"iluminacao","categoriaPai":"casa","preco":149.90,"estoque":9,"vendas":26,"complementares":["p012"]},
-    {"produtoId":"p012","nome":"Luminária de mesa Cais","categoria":"iluminacao","categoriaPai":"casa","preco":189.90,"estoque":2,"vendas":19,"complementares":["p011"]}
+    {"produtoId":"p012","nome":"Luminária de mesa Cais","categoria":"iluminacao","categoriaPai":"casa","preco":189.90,"estoque":2,"vendas":19,"complementares":["p011"]},
+    {"produtoId":"p013","nome":"Telescópio Órbita","categoria":"telescopios","categoriaPai":"astronomia","preco":1199.90,"estoque":2,"vendas":4,"complementares":[]}
   ]
 }
